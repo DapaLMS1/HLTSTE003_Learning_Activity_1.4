@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reprocessing Area Compliance Check</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#532A8C',     /* Dark Purple */
+                            muted: '#9D8ABB',    /* Muted Purple */
+                            green: '#7ABF49',    /* Green */
+                            lightgreen: '#96BF78', /* Light Green */
+                            bg: '#F2F2F2',       /* Off-White */
+                            light: '#C3ACE8'     /* Light Purple */
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .step-container {
+            display: none;
+        }
+        .step-container.active {
+            display: block;
+        }
+        
+        /* Custom radio button styling for engagement */
+        .tray-card {
+            transition: all 0.3s ease;
+        }
+        .tray-card.selected {
+            border-color: #532A8C;
+            background-color: rgba(195, 172, 232, 0.15); /* brand-light with opacity */
+            box-shadow: 0 4px 6px -1px rgba(83, 42, 140, 0.1), 0 2px 4px -1px rgba(83, 42, 140, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-brand-bg min-h-screen text-gray-800 font-sans p-4 sm:p-8 flex items-center justify-center">
+
+    <div class="max-w-3xl w-full bg-white rounded-2xl shadow-xl overflow-hidden animate-slide-up relative">
+        
+        <!-- Header Banner -->
+        <div class="bg-brand-dark text-white p-6 sm:p-8 flex items-center space-x-4">
+            <div class="bg-white/20 p-3 rounded-lg backdrop-blur-sm">
+                <i data-lucide="shield-alert" class="w-8 h-8 text-white"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight">Compliance Inspection</h1>
+                <p class="text-brand-light font-medium text-sm sm:text-base">AS 5369:2023 Standards</p>
+            </div>
+        </div>
+
+        <div class="p-6 sm:p-10">
+            
+            <!-- STEP 1: The Context -->
+            <div id="step-1" class="step-container active animate-fade-in">
+                <div class="prose max-w-none">
+                    <h2 class="text-xl font-bold text-brand-dark mb-4 flex items-center">
+                        <i data-lucide="map-pin" class="w-5 h-5 mr-2 text-brand-muted"></i>
+                        Scenario Context
+                    </h2>
+                    <p class="text-lg leading-relaxed text-gray-700 mb-6 bg-gray-50 p-5 rounded-xl border border-gray-100">
+                        You are working in the Reprocessing Area for your dental clinic this morning. You have just finished the cleaning phase and are preparing a load of instruments for the autoclave. You check three specific trays before they are loaded.
+                    </p>
+                </div>
+                <div class="mt-8 flex justify-end">
+                    <button onclick="goToStep(2)" class="bg-brand-dark hover:bg-opacity-90 text-white font-semibold py-3 px-6 rounded-xl shadow-md transition-all duration-200 flex items-center hover:-translate-y-1">
+                        Reveal Trays for Inspection
+                        <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: The Question / Trays -->
+            <div id="step-2" class="step-container">
+                <div class="mb-6 animate-slide-up">
+                    <h2 class="text-xl font-bold text-brand-dark mb-2">Identify the Compliance Failure</h2>
+                    <p class="text-gray-600">Review the following tray descriptions and identify which one is <strong class="text-brand-dark">NOT</strong> ready for the autoclave and why.</p>
+                    <p class="text-sm text-brand-muted mt-1 italic">Click a tray to log your mental choice, then reveal the answer when ready.</p>
+                </div>
+
+                <div class="space-y-4 mb-8">
+                    <!-- Tray A -->
+                    <div class="tray-card border-2 border-gray-200 rounded-xl p-5 cursor-pointer hover:border-brand-light" onclick="selectTray('A')">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div id="indicator-A" class="w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center"></div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="font-bold text-lg text-gray-800">Tray A</h3>
+                                <p class="text-gray-600 mt-1">Stainless steel mirrors sealed in a paper/plastic pouch with a 7mm heat seal. The pouch is dry and clearly labelled.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tray B -->
+                    <div class="tray-card border-2 border-gray-200 rounded-xl p-5 cursor-pointer hover:border-brand-light" onclick="selectTray('B')">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div id="indicator-B" class="w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center"></div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="font-bold text-lg text-gray-800">Tray B</h3>
+                                <p class="text-gray-600 mt-1">A set of diagnostic probes in a paper/plastic pouch. The seal is 3mm wide, and there is a visible crease in the plastic near the seal.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tray C -->
+                    <div class="tray-card border-2 border-gray-200 rounded-xl p-5 cursor-pointer hover:border-brand-light" onclick="selectTray('C')">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div id="indicator-C" class="w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center"></div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="font-bold text-lg text-gray-800">Tray C</h3>
+                                <p class="text-gray-600 mt-1">A set of composite instruments in a pouch. The instrument tips are facing away from the seal, and the pouch is completely dry.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-between items-center border-t border-gray-100 pt-6">
+                    <button onclick="goToStep(1)" class="text-brand-muted hover:text-brand-dark font-medium transition-colors flex items-center">
+                        <i data-lucide="arrow-left" class="w-4 h-4 mr-1"></i> Back
+                    </button>
+                    <button onclick="goToStep(3)" class="bg-brand-green hover:bg-brand-lightgreen text-white font-semibold py-3 px-6 rounded-xl shadow-md transition-all duration-200 flex items-center hover:-translate-y-1">
+                        Reveal Answer
+                        <i data-lucide="eye" class="w-5 h-5 ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: The Answer -->
+            <div id="step-3" class="step-container">
+                
+                <div class="bg-red-50 border-l-4 border-red-500 p-5 rounded-r-xl mb-8 animate-slide-up flex items-start">
+                    <i data-lucide="x-circle" class="w-6 h-6 text-red-500 mr-3 mt-0.5 flex-shrink-0"></i>
+                    <div>
+                        <h2 class="text-xl font-bold text-red-700 mb-1">Tray B failed inspection.</h2>
+                        <p class="text-red-600">The set of diagnostic probes is NOT ready for the autoclave.</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6 animate-slide-up" style="animation-delay: 0.1s;">
+                    <h3 class="text-lg font-bold text-brand-dark border-b border-gray-200 pb-2">Reasons for Failure (AS 5369:2023)</h3>
+                    
+                    <!-- Reason 1 -->
+                    <div class="bg-white border border-gray-100 shadow-sm rounded-xl p-5 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-brand-muted"></div>
+                        <h4 class="font-bold text-gray-800 flex items-center mb-2">
+                            <i data-lucide="ruler" class="w-5 h-5 mr-2 text-brand-dark"></i>
+                            Inadequate Seal Width
+                        </h4>
+                        <p class="text-gray-600 leading-relaxed">
+                            The standard requires a minimum <strong>6mm heat seal</strong>. A 3mm seal is insufficient; it is at high risk of failing (bursting or peeling) when subjected to the pressure changes (vacuum and steam pulses) inside the autoclave. This would compromise the sterile barrier, rendering the instruments non-sterile.
+                        </p>
+                    </div>
+
+                    <!-- Reason 2 -->
+                    <div class="bg-white border border-gray-100 shadow-sm rounded-xl p-5 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-brand-muted"></div>
+                        <h4 class="font-bold text-gray-800 flex items-center mb-2">
+                            <i data-lucide="package-open" class="w-5 h-5 mr-2 text-brand-dark"></i>
+                            Compromised Barrier Integrity
+                        </h4>
+                        <p class="text-gray-600 leading-relaxed">
+                            A visible crease in the plastic near the seal indicates a structural weakness in the packaging. Under AS 5369:2023, sterile barrier systems must be free of defects. A crease can act as a "channel" or a weak point that allows microorganisms to penetrate the pouch, especially as it expands and contracts during the sterilisation cycle.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-10 flex justify-center border-t border-gray-100 pt-8">
+                    <button onclick="resetActivity()" class="text-brand-dark bg-brand-light bg-opacity-20 hover:bg-opacity-40 font-semibold py-2 px-6 rounded-lg transition-all flex items-center">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4 mr-2"></i>
+                        Restart Scenario
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        let selectedTray = null;
+
+        function goToStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.step-container').forEach(el => {
+                el.classList.remove('active');
+                // reset animations
+                el.classList.remove('animate-fade-in');
+            });
+            
+            // Show target step
+            const target = document.getElementById(`step-${step}`);
+            target.classList.add('active');
+            target.classList.add('animate-fade-in');
+
+            // Scroll to top smoothly if needed
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectTray(trayId) {
+            selectedTray = trayId;
+            
+            // Reset all visually
+            document.querySelectorAll('.tray-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.querySelectorAll('[id^="indicator-"]').forEach(indicator => {
+                indicator.innerHTML = '';
+                indicator.classList.remove('bg-brand-dark', 'border-brand-dark');
+                indicator.classList.add('border-gray-300');
+            });
+
+            // Set selected visually
+            const cards = document.querySelectorAll('.tray-card');
+            cards.forEach(card => {
+                if(card.getAttribute('onclick').includes(trayId)) {
+                    card.classList.add('selected');
+                }
+            });
+            
+            const indicator = document.getElementById(`indicator-${trayId}`);
+            indicator.classList.remove('border-gray-300');
+            indicator.classList.add('bg-brand-dark', 'border-brand-dark');
+            indicator.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        }
+
+        function resetActivity() {
+            selectedTray = null;
+            document.querySelectorAll('.tray-card').forEach(card => card.classList.remove('selected'));
+            document.querySelectorAll('[id^="indicator-"]').forEach(indicator => {
+                indicator.innerHTML = '';
+                indicator.classList.remove('bg-brand-dark', 'border-brand-dark');
+                indicator.classList.add('border-gray-300');
+            });
+            goToStep(1);
+        }
+    </script>
+</body>
+</html>
